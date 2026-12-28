@@ -1,0 +1,119 @@
+{
+  "username": "swethasuresh112107-prog",
+  "name": "Swetha S",
+  "role": "",
+  "location": "Chennai, India",
+  "photo": "profile/assets/avatar.png",
+  "palette": {
+    "light": {
+      "bg": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portrait": ["#F1E2DD", "#FBE0DA", "#F7C6BF", "#F3A39A", "#F08A80", "#E1141A", "#B80F14", "#9A0B10"],
+      "highlight": "#1E0B0C",
+      "shimmer": "#FFF8F2",
+      "languages": ["#E1141A", "#9A0B10", "#F08A80", "#C94A4A", "#F7C6BF", "#7A5E5A"]
+    },
+    "dark": {
+      "bg": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portrait": ["#24100F", "#3D0A0E", "#5A0D12", "#7C1016", "#9A1218", "#C8141A", "#E1141A", "#FF5A5E"],
+      "highlight": "#FFF2EB",
+      "shimmer": "#FFB4B6",
+      "languages": ["#FF5A5E", "#E1141A", "#9A1218", "#F08A80", "#5A0D12", "#A98F8B"]
+    }
+  },
+  "about": [
+    {
+      "date": "2026-12-28",
+      "message": "Building animated SVG profile cards from scratch"
+    },
+    {
+      "date": "2026-12-21",
+      "message": "Learning LLMs, transformers & creative coding"
+    },
+    {
+      "date": "2026-11-18",
+      "message": "Shipped safety-platform & ML stock prediction apps"
+    },
+    {
+      "date": "2024-06-01",
+      "message": "Started coding and made my first git commit"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "slug": "python" },
+    { "name": "PyTorch", "slug": "pytorch" },
+    { "name": "Java", "slug": "openjdk" },
+    { "name": "C", "slug": "c" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "React", "slug": "react" },
+    { "name": "Next.js", "slug": "nextdotjs" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "HTML5", "slug": "html5" },
+    { "name": "CSS", "slug": "css" },
+    { "name": "Three.js", "slug": "threedotjs" },
+    { "name": "Flutter", "slug": "flutter" },
+    { "name": "Git", "slug": "git" },
+    { "name": "GitHub", "slug": "github" },
+    { "name": "VS Code", "slug": "visualstudiocode" }
+  ],
+  "projects": [
+    {
+      "name": "safety-platform",
+      "url": "https://github.com/swethasuresh112107-prog/safety-platform",
+      "description": "Women safety app focused on rapid alerts and dependable mobile assistance.",
+      "language": "Java",
+      "tags": ["Safety", "Mobile", "Java"]
+    },
+    {
+      "name": "Stock-Prediction",
+      "url": "https://github.com/swethasuresh112107-prog/Stock-Prediction",
+      "description": "Machine learning based stock price prediction using linear regression.",
+      "language": "HTML",
+      "tags": ["ML", "Regression", "Web"]
+    },
+    {
+      "name": "githubemc2",
+      "url": "https://github.com/swethasuresh112107-prog/githubemc2",
+      "description": "Web layout experiment built with clean semantic HTML fundamentals.",
+      "language": "HTML",
+      "tags": ["HTML", "Web", "UI"]
+    },
+    {
+      "name": "githubemc1",
+      "url": "https://github.com/swethasuresh112107-prog/githubemc1",
+      "description": "Starter repository exploring Git versioning and GitHub repository workflows.",
+      "language": "Git",
+      "tags": ["Git", "GitHub", "Practice"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "slug": "github",
+      "url": "https://github.com/swethasuresh112107-prog"
+    },
+    {
+      "label": "LinkedIn",
+      "slug": "linkedin",
+      "url": "https://www.linkedin.com/in/swetha-suresh-6a4615381"
+    },
+    {
+      "label": "Instagram",
+      "slug": "instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "label": "Email",
+      "slug": "gmail",
+      "url": "mailto:swethasuresh112107@gmail.com"
+    }
+  ]
+}
