@@ -286,11 +286,57 @@ async function buildPortraitGrid(photoPath, gridSize = 40) {
   const bgG = med(1);
   const bgB = med(2);
 
-  // Check if background is uniform enough to knock out cleanly
+  // Flood-fill plain background from border ring so AA halo pixels around hair stay clean
   const distToBg = (p) =>
     Math.hypot(p[0] - bgR, p[1] - bgG, p[2] - bgB);
-  const closeCount = border.filter((p) => distToBg(p) < 28).length;
+  const closeCount = border.filter((p) => distToBg(p) < 36).length;
   const hasPlainBg = closeCount / border.length > 0.55;
+
+  const bgMask = new Uint8Array(gridSize * gridSize);
+  if (hasPlainBg) {
+    const queue = [];
+    const pushIfBg = (x, y, thresh) => {
+      if (x < 0 || y < 0 || x >= gridSize || y >= gridSize) return;
+      const i = y * gridSize + x;
+      if (bgMask[i]) return;
+      const p = px(x, y);
+      if (p[3] < 32 || distToBg(p) < thresh) {
+        bgMask[i] = 1;
+        queue.push([x, y]);
+      }
+    };
+    for (let i = 0; i < gridSize; i++) {
+      pushIfBg(i, 0, 56);
+      pushIfBg(i, gridSize - 1, 56);
+      pushIfBg(0, i, 56);
+      pushIfBg(gridSize - 1, i, 56);
+    }
+    let head = 0;
+    while (head < queue.length) {
+      const [x, y] = queue[head++];
+      pushIfBg(x + 1, y, 48);
+      pushIfBg(x - 1, y, 48);
+      pushIfBg(x, y + 1, 48);
+      pushIfBg(x, y - 1, 48);
+    }
+    // Remove 1px bright fringe pixels directly touching the flood-filled background
+    const fringe = [];
+    for (let y = 0; y < gridSize; y++) {
+      for (let x = 0; x < gridSize; x++) {
+        const i = y * gridSize + x;
+        if (bgMask[i]) continue;
+        const p = px(x, y);
+        const lum = 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2];
+        const touchesBg =
+          (x > 0 && bgMask[i - 1]) ||
+          (x < gridSize - 1 && bgMask[i + 1]) ||
+          (y > 0 && bgMask[i - gridSize]) ||
+          (y < gridSize - 1 && bgMask[i + gridSize]);
+        if (touchesBg && lum > 155) fringe.push(i);
+      }
+    }
+    for (const i of fringe) bgMask[i] = 1;
+  }
 
   // Luminance of non-background pixels to normalize into 7 shades (1..7)
   const fgLum = [];
@@ -298,7 +344,7 @@ async function buildPortraitGrid(photoPath, gridSize = 40) {
   for (let y = 0; y < gridSize; y++) {
     for (let x = 0; x < gridSize; x++) {
       const p = px(x, y);
-      const isBg = p[3] < 32 || (hasPlainBg && distToBg(p) < 28);
+      const isBg = p[3] < 32 || (hasPlainBg && bgMask[y * gridSize + x] === 1);
       const lum = 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2];
       rawCells.push({ x, y, isBg, lum });
       if (!isBg) fgLum.push(lum);
